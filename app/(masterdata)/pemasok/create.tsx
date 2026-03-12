@@ -15,7 +15,7 @@ const PemasokCreatePage = () => {
       <Header />
       <HeaderTabs
         title="Halaman Tambah Pemasok"
-        description="ini halaman tambah description"
+        description="ini halaman tambah pemasok"
       />
       <View className="p-4">
         <FormField

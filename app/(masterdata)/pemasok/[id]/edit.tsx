@@ -17,7 +17,7 @@ const PemasokEditPage = () => {
       <Header />
       <HeaderTabs
         title="Halaman Tambah Pemasok"
-        description="ini halaman tambah description"
+        description="ini halaman tambah pemasok"
       />
       <Text>Edit pemasok ID: {id}</Text>
       <View className="p-4">

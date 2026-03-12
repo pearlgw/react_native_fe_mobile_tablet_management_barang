@@ -35,7 +35,7 @@ const PemasokPage = () => {
     <View className="flex-1">
       <Header />
       <HeaderTabs title="Data Pemasok" description="Ini adalah data pemasok" />
-      <View className="px-4 flex-row items-center gap-3">
+      <View className="px-4 flex-row items-center gap-3 mt-2">
         <SearchInput
           value={search}
           onChangeText={(text) => setSearch(text)}
@@ -119,7 +119,6 @@ const PemasokPage = () => {
                 title="Hapus"
                 onPress={() => {
                   console.log("delete pemasok", deleteId);
-
                   setOpenDeleteModal(false);
                 }}
                 className="bg-red-500 px-4 py-2 rounded-lg"
@@ -129,6 +128,7 @@ const PemasokPage = () => {
           </View>
         </DetailModal>
       </View>
+
       {/* <View className="absolute bottom-6 right-6">
         <Button
           onPress={() => console.log("Tambah Pemasok")}

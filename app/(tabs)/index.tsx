@@ -102,11 +102,11 @@ const Dashbord = () => {
         </View>
 
         <View className="flex-1">
-          <TableList header="Aktivitas Terbaru" data={dataDummy} />
+          <TableList header="Aktivitas Masuk" data={dataDummy} />
         </View>
 
         <View className="flex-1 pb-4">
-          <TableList header="Aktivitas Terbaru" data={dataDummy} />
+          <TableList header="Aktivitas Kirim" data={dataDummy} />
         </View>
       </ScrollView>
     </View>

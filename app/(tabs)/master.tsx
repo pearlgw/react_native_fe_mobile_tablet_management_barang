@@ -1,155 +1,89 @@
 import Header from "@/components/layout/Header";
 import HeaderTabs from "@/components/layout/HeaderTabs";
+import DetailModal from "@/components/modal/DetailModal";
+import DetailRow from "@/components/modal/DetailRow";
 import CardMini from "@/components/ui/CardMini";
+import ListItem from "@/components/ui/ListItem";
 import { router } from "expo-router";
 import React, { useState } from "react";
-import { Dimensions, View } from "react-native";
+import { Dimensions, Text, View } from "react-native";
 
 const Master = () => {
   const [active, setActive] = useState("1");
   const [search, setSearch] = useState("");
 
+  const [openModal, setOpenModal] = useState(false);
+  const [selectedLog, setSelectedLog] = useState<any>(null);
+
+  const handleOpenDetail = (log: any) => {
+    setSelectedLog(log);
+    setOpenModal(true);
+  };
+
   const masterMenu = [
     {
-      id: "1",
-      name: "Barang",
-      icon: "package",
-      route: "/barang",
-    },
-    {
-      id: "2",
-      name: "Kategori",
-      icon: "tag",
-      route: "/kategori",
-    },
-    {
-      id: "3",
-      name: "Pemasok",
-      icon: "truck",
-      route: "/pemasok",
-    },
-    {
-      id: "4",
-      name: "Toko",
-      icon: "shopping-bag",
-      route: "/toko",
-    },
-    {
-      id: "5",
-      name: "Gudang",
-      icon: "home",
-      route: "/gudang",
-    },
-    {
-      id: "6",
+      id: "a6cb9d96-8cd7-445a-b735-3815717a4776",
       name: "J. Barang",
       icon: "layers",
       route: "/jenis_barang",
     },
+    {
+      id: "dfd44af3-c004-4c18-ba82-3a3be5c68499",
+      name: "Pemasok",
+      icon: "package",
+      route: "/pemasok",
+    },
+    {
+      id: "8752bc7f-0203-4b1e-bbff-c67ec7914967",
+      name: "toko",
+      icon: "tag",
+      route: "/toko",
+    },
+    {
+      id: "5d86b2ec-17d8-4b74-be72-1a650eb32589",
+      name: "Gudang",
+      icon: "truck",
+      route: "/gudang",
+    },
+    {
+      id: "b653b4e1-2dc0-41b4-b60c-9638661831b5",
+      name: "User",
+      icon: "shopping-bag",
+      route: "/admin_gudang",
+    },
+    {
+      id: "e717a57f-3d34-41fe-98a5-a22871c5c3bd",
+      name: "Barang",
+      icon: "home",
+      route: "/barang",
+    },
+    // {
+    //   id: "d5ea0ca8-463c-411f-89ce-7673805ead64",
+    //   name: "J. Barang",
+    //   icon: "layers",
+    //   route: "/jenis_barang",
+    // },
   ];
 
-  const data = [
+  // ✅ Dummy Log Master
+  const masterLogs = [
     {
-      id: "1",
-      name: "Laptop ASUS",
-      code: "BRG001",
+      id: "550e8400-e29b-41d4-a716-446655440000",
+      title: "Jenis Barang ditambahkan",
+      subtitle: "Admin menambahkan kategori Elektronik",
+      icon: "layers",
+    },
+    {
+      id: "7c9e6679-7425-40de-944b-e07fc1f90ae7",
+      title: "Pemasok diperbarui",
+      subtitle: "Data PT Sumber Makmur diubah",
       icon: "package",
     },
     {
-      id: "2",
-      name: "Mouse Logitech",
-      code: "BRG002",
-      icon: "box",
-    },
-    {
-      id: "3",
-      name: "Laptop ASUS",
-      code: "BRG001",
-      icon: "package",
-    },
-    {
-      id: "4",
-      name: "Mouse Logitech",
-      code: "BRG002",
-      icon: "box",
-    },
-    {
-      id: "5",
-      name: "Laptop ASUS",
-      code: "BRG001",
-      icon: "package",
-    },
-    {
-      id: "6",
-      name: "Mouse Logitech",
-      code: "BRG002",
-      icon: "box",
-    },
-    {
-      id: "7",
-      name: "Laptop ASUS",
-      code: "BRG001",
-      icon: "package",
-    },
-    {
-      id: "8",
-      name: "Mouse Logitech",
-      code: "BRG002",
-      icon: "box",
-    },
-    {
-      id: "9",
-      name: "Laptop ASUS",
-      code: "BRG001",
-      icon: "package",
-    },
-    {
-      id: "10",
-      name: "Mouse Logitech",
-      code: "BRG002",
-      icon: "box",
-    },
-    {
-      id: "11",
-      name: "Laptop ASUS",
-      code: "BRG001",
-      icon: "package",
-    },
-    {
-      id: "12",
-      name: "Mouse Logitech",
-      code: "BRG002",
-      icon: "box",
-    },
-    {
-      id: "13",
-      name: "Laptop ASUS",
-      code: "BRG001",
-      icon: "package",
-    },
-    {
-      id: "14",
-      name: "Mouse Logitech",
-      code: "BRG002",
-      icon: "box",
-    },
-    {
-      id: "15",
-      name: "Laptop ASUS",
-      code: "BRG001",
-      icon: "package",
-    },
-    {
-      id: "16",
-      name: "Mouse Logitech",
-      code: "BRG002",
-      icon: "box",
-    },
-    {
-      id: "17",
-      name: "Laptop ASUS",
-      code: "BRG001",
-      icon: "package",
+      id: "16fd2706-8baf-433b-82eb-8c7fada847da",
+      title: "Gudang baru dibuat",
+      subtitle: "Gudang Semarang berhasil ditambahkan",
+      icon: "truck",
     },
   ];
 
@@ -164,37 +98,10 @@ const Master = () => {
         title="Master Data"
         description="Kelola data referensi sistem"
       />
-      {/* <NavbarMasterData
-        data={masterMenu}
-        activeCategory={active}
-        onSelect={setActive}
-      /> */}
-      {/* <View className="px-4 py-1">
-        <SearchInput
-          value={search}
-          onChangeText={setSearch}
-          placeholder="Cari barang..."
-        />
-      </View> */}
-      {/* <View className="flex-1 px-4">
-        <FlatList
-          data={data}
-          keyExtractor={(item) => item.id}
-          showsVerticalScrollIndicator={false}
-          renderItem={({ item }) => (
-            <ListMasterData
-              {...item}
-              onDetail={(id) => console.log("detail", id)}
-              onEdit={(id) => console.log("edit", id)}
-              onDelete={(id) => console.log("delete", id)}
-            />
-          )}
-        />
-      </View> */}
 
-      <View className="flex-row flex-wrap px-4">
+      <View className="flex-row flex-wrap p-4">
         {masterMenu.map((item, index) => (
-          <View key={index} style={{ width: itemWidth }} className="p-2">
+          <View key={index} style={{ width: itemWidth }} className="py-1 px-1">
             <CardMini
               icon={item.icon}
               description={item.name}
@@ -203,6 +110,43 @@ const Master = () => {
           </View>
         ))}
       </View>
+      <View className="px-4">
+        <View className="h-[1px] bg-gray-300 rounded-full" />
+      </View>
+
+      {/* LOG SECTION */}
+      <View className="px-4 mt-4">
+        <Text className="text-gray-700 font-semibold mb-2">
+          Aktivitas Master
+        </Text>
+
+        {masterLogs.map((log) => (
+          <ListItem
+            key={log.id}
+            id={log.id}
+            title={log.title}
+            subtitle={log.subtitle}
+            icon={log.icon as any}
+            onPress={() => handleOpenDetail(log)}
+          />
+        ))}
+      </View>
+
+      <DetailModal
+        visible={openModal}
+        title="Detail Aktivitas"
+        onClose={() => setOpenModal(false)}
+      >
+        {selectedLog && (
+          <View className="gap-2">
+            <DetailRow label="ID" value={selectedLog.id} />
+            <DetailRow label="Judul" value={selectedLog.title} />
+            <DetailRow label="Deskripsi" value={selectedLog.subtitle} />
+            <DetailRow label="Tanggal" value="12 Mar 2026" />
+            <DetailRow label="User" value="Admin Gudang" />
+          </View>
+        )}
+      </DetailModal>
     </View>
   );
 };
