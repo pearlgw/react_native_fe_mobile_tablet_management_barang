@@ -1,8 +1,10 @@
 import { Feather } from "@expo/vector-icons";
 import { Tabs } from "expo-router";
 import React from "react";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 const TabsLayout = () => {
+  const insets = useSafeAreaInsets();
   return (
     <Tabs
       screenOptions={{
@@ -10,7 +12,8 @@ const TabsLayout = () => {
         tabBarInactiveTintColor: "#9ca3af",
 
         tabBarStyle: {
-          height: 60,
+          height: 60 + insets.bottom,
+          paddingBottom: insets.bottom,
           backgroundColor: "#f5f5f5",
         },
 

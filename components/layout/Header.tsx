@@ -64,7 +64,7 @@ const Header = () => {
   };
 
   return (
-    <SafeAreaView className="bg-blue-50">
+    <SafeAreaView edges={["top"]} className="bg-red-50">
       <View className="bg-white border-b border-blue-100">
         <View className="flex-row items-center justify-between px-4 py-3">
           {/* LEFT */}
